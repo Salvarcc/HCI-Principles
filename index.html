@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía Interactiva de Principios HCI · Diseño UX</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='800' fill='%23FFFFFF'%3EHCI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/screens-and-apps.css">
+
+  <script defer src="js/namespace.js"></script>
+  <script defer src="js/data-norman.js"></script>
+  <script defer src="js/data-nielsen.js"></script>
+  <script defer src="js/data-brown.js"></script>
+  <script defer src="js/data-inclusive.js"></script>
+  <script defer src="js/data-humanai.js"></script>
+  <script defer src="js/data-screens.js"></script>
+  <script defer src="js/data-realapps.js"></script>
+  <script defer src="js/demo-engine.js"></script>
+  <script defer src="js/renderers.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR COLAPSABLE -->
+    <aside class="sidebar" aria-label="Menú principal de estudio">
+      <div class="brand-block">
+        <div class="brand-left">
+          <div class="brand-seal">HCI</div>
+          <div class="brand-text">
+            <h2 class="brand-title">Guía HCI · Estudio Diario</h2>
+            <span class="brand-sub">47 Principios UX</span>
+          </div>
+        </div>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-expanded="true" title="Colapsar menú lateral">«</button>
+      </div>
+
+      <div class="progress-widget">
+        <div class="progress-top">
+          <span>Progreso personal</span>
+          <span id="progressText">0 / 47</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-actions">
+          <span class="progress-pct" id="progressPct">0% completado</span>
+          <button type="button" class="progress-reset-btn" id="progressResetBtn">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="nav-label">Bloques y laboratorios</div>
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="nav-btn active" data-view="view-home" title="Inicio y Lab HCI">
+          <span class="nav-btn-main"><span class="nav-ico">🏠</span><span class="nav-text">Inicio &amp; Lab Vivo</span></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="view-norman" title="1. Interacción (Don Norman)">
+          <span class="nav-btn-main"><span class="nav-ico"><i class="nav-dot" style="background:var(--norman)"></i></span><span class="nav-text">1. Interacción (Norman)</span></span>
+          <span class="nav-count" id="navCount-norman">6</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="view-nielsen" title="2. Usabilidad (Jakob Nielsen)">
+          <span class="nav-btn-main"><span class="nav-ico"><i class="nav-dot" style="background:var(--nielsen)"></i></span><span class="nav-text">2. Usabilidad (Nielsen)</span></span>
+          <span class="nav-count" id="navCount-nielsen">10</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="view-brown" title="3. Arquitectura (Dan Brown)">
+          <span class="nav-btn-main"><span class="nav-ico"><i class="nav-dot" style="background:var(--brown)"></i></span><span class="nav-text">3. Arquitectura (Brown)</span></span>
+          <span class="nav-count" id="navCount-brown">8</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="view-inclusive" title="4. Diseño Inclusivo (UPC)">
+          <span class="nav-btn-main"><span class="nav-ico"><i class="nav-dot" style="background:var(--inclusive)"></i></span><span class="nav-text">4. Diseño Inclusivo</span></span>
+          <span class="nav-count" id="navCount-inclusive">7</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="view-humanai" title="5. Human-AI & Emergentes">
+          <span class="nav-btn-main"><span class="nav-ico"><i class="nav-dot" style="background:var(--humanai)"></i></span><span class="nav-text">5. Human-AI &amp; Emergentes</span></span>
+          <span class="nav-count" id="navCount-humanai">16</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="view-screens" title="6. Pantallas Anotadas (47/47)">
+          <span class="nav-btn-main"><span class="nav-ico">📱</span><span class="nav-text">6. Pantallas Anotadas</span></span>
+          <span class="nav-count">47/47</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="view-realapps" title="7. Apps Reales en Acción">
+          <span class="nav-btn-main"><span class="nav-ico">🌐</span><span class="nav-text">7. Apps Reales</span></span>
+          <span class="nav-count">5</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="view-flash" title="8. Flashcards & Checklist UI">
+          <span class="nav-btn-main"><span class="nav-ico">⚡</span><span class="nav-text">8. Flashcards &amp; UI</span></span>
+          <span class="nav-count">10</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Estudio activo:</strong> Practica con los <strong>141 demos interactivos</strong>, explora las <strong>6 pantallas</strong> y revisa <strong>apps reales</strong> del día a día.
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-area">
+      <!-- Navegación móvil horizontal -->
+      <nav class="mobile-nav-strip" aria-label="Navegación móvil">
+        <button type="button" class="m-nav-pill active" data-view="view-home">🏠 Inicio</button>
+        <button type="button" class="m-nav-pill" data-view="view-norman">1. Norman</button>
+        <button type="button" class="m-nav-pill" data-view="view-nielsen">2. Nielsen</button>
+        <button type="button" class="m-nav-pill" data-view="view-brown">3. Brown</button>
+        <button type="button" class="m-nav-pill" data-view="view-inclusive">4. Inclusivo</button>
+        <button type="button" class="m-nav-pill" data-view="view-humanai">5. Human-AI</button>
+        <button type="button" class="m-nav-pill" data-view="view-screens">📱 Pantallas</button>
+        <button type="button" class="m-nav-pill" data-view="view-realapps">🌐 Apps Reales</button>
+        <button type="button" class="m-nav-pill" data-view="view-flash">⚡ Repaso</button>
+      </nav>
+
+      <!-- Barra superior de herramientas -->
+      <header class="top-utility">
+        <div class="search-wrap">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input type="search" id="globalSearch" placeholder="Buscar principio, autor o ejemplo (ej. affordance, revelación, agéntica)..." aria-label="Buscar principios HCI">
+          <button type="button" class="clear-btn" id="clearGlobalSearch" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+
+        <div class="topbar-controls">
+          <button type="button" class="tool-pill-btn" id="toggleNumsBtn" aria-pressed="true" title="Mostrar u ocultar etiquetas numéricas (#1.1, #2.1...)"># Etiquetas: ON</button>
+          <button type="button" class="tool-pill-btn" id="toggleDensityBtn" aria-pressed="false" title="Alternar densidad compacta">Vista compacta</button>
+          <span class="topbar-progress-chip" id="topbarProgressChip" title="Principios dominados">✓ 0/47</span>
+        </div>
+      </header>
+
+      <div class="view-container" id="viewContainer">
+        <!-- VISTA BÚSQUEDA -->
+        <section class="view-panel" id="view-search">
+          <div class="sec-banner">
+            <div>
+              <h2>Resultados de búsqueda</h2>
+              <p id="searchSummary">Mostrando coincidencias en los 47 principios HCI.</p>
+            </div>
+            <button type="button" class="btn-secondary" id="exitSearchBtn">← Volver a la sección</button>
+          </div>
+          <div class="cards-grid" id="searchResultsGrid"></div>
+        </section>
+
+        <!-- VISTA 0: INICIO & LAB INTERACTIVO -->
+        <section class="view-panel active" id="view-home">
+          <div class="studio-hero">
+            <div>
+              <span class="eyebrow">Guía Interactiva HCI · Diseño UX</span>
+              <h1>Domina los 47 principios HCI practicando sobre interfaces reales</h1>
+              <p>Explora bloque por bloque con definiciones concisas, <strong>ejemplos cotidianos de la vida real</strong>, <strong>141 demos interactivos</strong>, <strong>6 pantallas anotadas</strong> y recreaciones vivas de <strong>apps reales</strong>.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn-primary" data-goto="view-realapps">🌐 Explorar Apps Reales</button>
+                <button type="button" class="btn-secondary" data-goto="view-screens">📱 Pantallas (47/47)</button>
+                <button type="button" class="btn-secondary" data-goto="view-norman">Empezar por Norman →</button>
+              </div>
+            </div>
+
+            <!-- Live HCI Practice Controls right above the fold -->
+            <div class="hci-live-lab" aria-label="Laboratorio interactivo HCI en esta página">
+              <div class="live-lab-head">
+                <strong>🎛️ HCI en Esta Página (Practica en vivo)</strong>
+                <span class="live-lab-tag">Lab interactivo</span>
+              </div>
+              <div class="live-lab-controls">
+                <div class="lab-mini-box">
+                  <div class="lab-mini-lbl"><span>Feedback + Deshacer</span><span>H3</span></div>
+                  <button type="button" class="demo-btn demo-btn--primary" id="labLikeBtn" aria-pressed="false">☆ Probar Feedback</button>
+                </div>
+                <div class="lab-mini-box">
+                  <div class="lab-mini-lbl"><span>Constraints (1–5)</span><span id="labCountVal">2 / 5</span></div>
+                  <div class="demo-row">
+                    <button type="button" class="demo-btn" id="labDecBtn" aria-label="Reducir meta">−</button>
+                    <button type="button" class="demo-btn" id="labIncBtn" aria-label="Aumentar meta">+</button>
+                  </div>
+                </div>
+                <div class="lab-mini-box">
+                  <div class="lab-mini-lbl"><span>Deja al usuario mandar</span><span>Inclusivo</span></div>
+                  <div class="demo-row">
+                    <button type="button" class="demo-btn" id="labNumsQuickBtn" aria-pressed="true"># Etiquetas visibles</button>
+                    <button type="button" class="demo-btn" id="labDensityQuickBtn" aria-pressed="false">Densidad: Estándar</button>
+                  </div>
+                </div>
+                <div class="lab-mini-box">
+                  <div class="lab-mini-lbl"><span>Revelación progresiva</span><span>Brown</span></div>
+                  <button type="button" class="demo-btn" id="labRevealBtn" aria-expanded="false">Revelar paleta 60-30-10 ▾</button>
+                </div>
+              </div>
+              <div id="labRevealPanel" class="demo-card" style="display:none;">
+                <strong>60-30-10 activo:</strong> 60% Canvas claro (#F4F7FB) · 30% Tinta/estructura (#0F172A) · 10% Cobalto &amp; Rosa (#2563EB / #F43F5E).
+              </div>
+              <div class="lab-status-line" id="labStatusLine">Interactúa con cualquier control arriba para ver principios HCI funcionando en vivo.</div>
+            </div>
+          </div>
+
+          <!-- 3x2 Navigation Grid -->
+          <div class="module-grid">
+            <button type="button" class="module-tile" data-goto="view-norman">
+              <span class="tile-tag badge-norman">Bloque 1 · Don Norman</span>
+              <h3>Diseño de Interacción (6)</h3>
+              <p>Affordance, Signifier, Feedback, Constraints (Física, Lógica, Cultural), Mapping y Modelo Conceptual.</p>
+              <div class="tile-foot"><span>18 demos interactivos</span><span>Abrir →</span></div>
+            </button>
+            <button type="button" class="module-tile" data-goto="view-nielsen">
+              <span class="tile-tag badge-nielsen">Bloque 2 · Jakob Nielsen</span>
+              <h3>Usabilidad: 10 Heurísticas</h3>
+              <p>Visibilidad del estado, mundo real, control y libertad, prevención, minimalismo y recuperación de errores.</p>
+              <div class="tile-foot"><span>30 demos interactivos</span><span>Abrir →</span></div>
+            </button>
+            <button type="button" class="module-tile" data-goto="view-brown">
+              <span class="tile-tag badge-brown">Bloque 3 · Dan Brown</span>
+              <h3>Arquitectura de Información (8)</h3>
+              <p>Objetos, Opciones, Revelación, Puertas de entrada, Clasificación múltiple, Ejemplos y Crecimiento.</p>
+              <div class="tile-foot"><span>24 demos interactivos</span><span>Abrir →</span></div>
+            </button>
+            <button type="button" class="module-tile" data-goto="view-inclusive">
+              <span class="tile-tag badge-inclusive">Bloque 4 · Diseño Inclusivo UPC</span>
+              <h3>Diseño Inclusivo (7)</h3>
+              <p>Experiencias comparables, espectro permanente/temporal/situacional, consistencia y control del usuario.</p>
+              <div class="tile-foot"><span>21 demos interactivos</span><span>Abrir →</span></div>
+            </button>
+            <button type="button" class="module-tile" data-goto="view-humanai">
+              <span class="tile-tag badge-humanai">Bloque 5 · U4S14</span>
+              <h3>Human-AI &amp; Emergentes (16)</h3>
+              <p>5 capacidades de IA, 5 interfaces emergentes (con/sin IA) y 6 pilares de control humano.</p>
+              <div class="tile-foot"><span>48 demos interactivos</span><span>Abrir →</span></div>
+            </button>
+            <button type="button" class="module-tile" data-goto="view-realapps">
+              <span class="tile-tag badge-realapps">Bloques 6 &amp; 7 · Práctica Real</span>
+              <h3>Apps Reales &amp; Pantallas (47/47)</h3>
+              <p>Interactúa con recreaciones de YouTube, Facebook, Figma, WhatsApp y Spotify con pines explicados.</p>
+              <div class="tile-foot"><span>5 apps + 6 pantallas</span><span>Explorar →</span></div>
+            </button>
+          </div>
+
+          <div class="visual-dna-card">
+            <div class="visual-dna-head">
+              <h2>Cómo esta aplicación aplica los Principios de Diseño Visual</h2>
+              <button type="button" class="btn-secondary" data-goto="view-flash">⚡ Ir a Flashcards &amp; Checklist</button>
+            </div>
+            <div class="dna-grid">
+              <div class="dna-pill"><strong>Regla 60-30-10 Vibrante</strong><span>60% canvas claro (#F4F7FB), 30% tinta/estructura (#0F172A), 10% acentos saturados por bloque.</span></div>
+              <div class="dna-pill"><strong>Tipografía Única Fija</strong><span>Plus Jakarta Sans con escala compacta (14.5px base) para lectura ágil sin distracciones.</span></div>
+              <div class="dna-pill"><strong>Densidad Sin Vacíos</strong><span>3 ejemplos cotidianos y 3 demos interactivos lado a lado por principio, sin scroll muerto.</span></div>
+              <div class="dna-pill"><strong>Control Total del Usuario</strong><span>Sidebar colapsable, etiquetas # opcionales, vista compacta y Deshacer en cada acción.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTAS DE BLOQUES Y LABORATORIOS (Renderizadas por js/renderers.js) -->
+        <section class="view-panel" id="view-norman"></section>
+        <section class="view-panel" id="view-nielsen"></section>
+        <section class="view-panel" id="view-brown"></section>
+        <section class="view-panel" id="view-inclusive"></section>
+        <section class="view-panel" id="view-humanai"></section>
+        <section class="view-panel" id="view-screens"></section>
+        <section class="view-panel" id="view-realapps"></section>
+        <section class="view-panel" id="view-flash"></section>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CON DESHACER (Feedback + H3) -->
+  <div id="appToast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button type="button" class="toast-undo-btn" id="toastUndoBtn">Deshacer</button>
+    <button type="button" class="toast-close-btn" id="toastCloseBtn" aria-label="Cerrar aviso">✕</button>
+  </div>
+</body>
+</html>

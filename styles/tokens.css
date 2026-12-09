@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Design Tokens — Guía Interactiva de Principios HCI
+   Paleta 60-30-10 en modo claro vibrante y tipografía única Plus Jakarta Sans
+   ========================================================================== */
+
+:root {
+  /* 60% Superficies claras dominantes */
+  --bg-canvas: #F4F7FB;
+  --bg-card: #FFFFFF;
+  --bg-soft: #EBF0F7;
+  --bg-tint: #F8FAFC;
+
+  /* 30% Estructura, bordes y tinta de alto contraste */
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --ink-muted: #526075;
+  --nav-bg: #FFFFFF;
+  --border: #DCE4F0;
+  --border-strong: #B8C6DB;
+
+  /* 10% Acentos saturados & señalización por bloque HCI */
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: #DBEAFE;
+  --accent-pop: #F43F5E;
+  --accent-pop-soft: #FFE4E6;
+
+  --norman: #2563EB;
+  --norman-soft: #DBEAFE;
+  --norman-ink: #1E40AF;
+
+  --nielsen: #0D9488;
+  --nielsen-soft: #CCFBF1;
+  --nielsen-ink: #115E59;
+
+  --brown: #7C3AED;
+  --brown-soft: #EDE9FE;
+  --brown-ink: #5B21B6;
+
+  --inclusive: #059669;
+  --inclusive-soft: #D1FAE5;
+  --inclusive-ink: #065F46;
+
+  --humanai: #EA580C;
+  --humanai-soft: #FFEDD5;
+  --humanai-ink: #9A3412;
+
+  --realapps: #DB2777;
+  --realapps-soft: #FCE7F3;
+  --realapps-ink: #9D174D;
+
+  --ok: #059669;
+  --ok-soft: #ECFDF5;
+  --warn: #D97706;
+  --warn-soft: #FFFBEB;
+  --err: #DC2626;
+  --err-soft: #FEF2F2;
+
+  /* Tipografía única fija */
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Escala compacta y radios */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.28);
+
+  --sidebar-w: 248px;
+  --sidebar-collapsed-w: 72px;
+  --topbar-h: 54px;
+}
+
+/* Modo etiquetas opcional (#1.1, #2.1...) */
+body.hide-nums .card-num,
+body.hide-nums .cov-num {
+  display: none !important;
+}
