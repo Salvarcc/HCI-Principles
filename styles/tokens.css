@@ -4,19 +4,19 @@
    ========================================================================== */
 
 :root {
-  /* 60% Superficies claras dominantes */
-  --bg-canvas: #F4F7FB;
+  /* 60% Superficies claras limpias */
+  --bg-canvas: #EEF3FC;
   --bg-card: #FFFFFF;
-  --bg-soft: #EBF0F7;
-  --bg-tint: #F8FAFC;
+  --bg-soft: #E2EAF8;
+  --bg-tint: #F5F8FF;
 
-  /* 30% Estructura, bordes y tinta de alto contraste */
+  /* 30% Estructura, sidebar midnight y tinta de alto contraste */
   --ink: #0F172A;
-  --ink-2: #334155;
-  --ink-muted: #526075;
-  --nav-bg: #FFFFFF;
-  --border: #DCE4F0;
-  --border-strong: #B8C6DB;
+  --ink-2: #293548;
+  --ink-muted: #475569;
+  --nav-bg: #11182E;
+  --border: #D5E0F2;
+  --border-strong: #A9BCD9;
 
   /* 10% Acentos saturados & señalización por bloque HCI */
   --accent: #2563EB;
@@ -56,8 +56,8 @@
   --err: #DC2626;
   --err-soft: #FEF2F2;
 
-  /* Tipografía única fija */
-  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* Tipografía única fija (sin Inter ni Segoe UI) */
+  --font-sans: "Plus Jakarta Sans", "Trebuchet MS", "Candara", Verdana, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Escala compacta y radios */

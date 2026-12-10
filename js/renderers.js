@@ -412,7 +412,7 @@
     if (!apps.length) {
       viewEl.innerHTML =
         '<div class="sec-banner"><div><h2>7 · Aplicaciones Reales en Acción</h2>' +
-        '<p>Cargando recreaciones interactivas de YouTube, Facebook, Figma, WhatsApp y Spotify...</p></div></div>';
+        '<p>Cargando capturas reales anotadas de plataformas...</p></div></div>';
       return;
     }
 
@@ -445,7 +445,7 @@
             '<div class="realapp-head">' +
               '<div>' +
                 '<span class="badge badge-realapps">' + esc(a.category || 'App Real') + '</span>' +
-                '<h3>' + esc(a.name) + ' — Interfaz interactiva anotada</h3>' +
+                '<h3>' + esc(a.name) + ' — Captura real anotada</h3>' +
                 '<p>' + esc(a.tagline || '') + '</p>' +
               '</div>' +
               '<span class="sec-pill-count">' + ((a.annotations || []).length) + ' principios señalados</span>' +
@@ -460,8 +460,8 @@
                   '<div class="realapp-mockup" data-app-id="' + esc(a.id) + '"></div>' +
                 '</div>' +
                 '<div class="stage-live-note" id="note-' + esc(a.id) + '">' +
-                  '<strong>Interactúa con los controles de la app o toca un pin numerado</strong>' +
-                  '<span>Los controles vivos actualizan la interfaz sin alterar tu pin seleccionado.</span>' +
+                  '<strong>Pasa el cursor o toca cualquier zona / pin numerado en la captura</strong>' +
+                  '<span>Cada pin señala un elemento real de la plataforma y explica qué principio HCI aplica.</span>' +
                 '</div>' +
               '</div>' +
               '<div class="realapp-inspector" id="inspector-' + esc(a.id) + '">' + inspectorHtml + '</div>' +
@@ -475,9 +475,9 @@
       '<div class="sec-banner">' +
         '<div>' +
           '<h2>7 · Aplicaciones Reales en Acción</h2>' +
-          '<p>Explora recreaciones interactivas de <strong>YouTube, Facebook, Figma, WhatsApp y Spotify</strong>. Usa sus controles reales y pulsa los pines para ver qué principio HCI aplican.</p>' +
+          '<p>Explora <strong>capturas reales</strong> de <strong>YouTube, Figma, WhatsApp Web, Wikipedia, GitHub, Duolingo, Pinterest, Notion y Airbnb</strong>. Pasa el mouse o haz clic en las zonas marcadas para identificar cada principio HCI.</p>' +
         '</div>' +
-        '<span class="sec-pill-count">' + apps.length + ' apps interactivas</span>' +
+        '<span class="sec-pill-count">' + apps.length + ' capturas reales</span>' +
       '</div>' +
       '<div class="realapp-tabs-row">' +
         '<div class="realapp-tabs" id="realAppTabs">' + tabsHtml + '</div>' +

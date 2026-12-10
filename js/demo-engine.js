@@ -397,10 +397,26 @@
     restoreFocus(mockupEl, selector, selStart, selEnd);
   }
 
+  function handleRealAppMouseOver(e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var stage = target.closest('.realapp-stage');
+    if (!stage) return;
+    var appId = stage.getAttribute('data-app-id');
+    var pinHolder = target.closest('.app-hs-zone[data-pin], .app-hs-pin[data-pin], .realapp-ins-item[data-pin]');
+    if (!pinHolder) return;
+    var pinNum = pinHolder.getAttribute('data-pin');
+    var rec = realAppRecords[appId];
+    if (rec && rec.activePin !== String(pinNum)) {
+      selectRealAppPin(appId, pinNum);
+    }
+  }
+
   function bindRealAppDelegation(containerEl) {
     if (!containerEl || hasBoundAncestor(containerEl, boundRealAppContainers)) return;
     boundRealAppContainers.add(containerEl);
     containerEl.addEventListener('click', handleRealAppClick);
+    containerEl.addEventListener('mouseover', handleRealAppMouseOver);
     containerEl.addEventListener('input', handleRealAppInputOrChange);
     containerEl.addEventListener('change', handleRealAppInputOrChange);
   }
